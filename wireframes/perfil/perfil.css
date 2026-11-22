@@ -257,3 +257,77 @@
    color: var(--purple-soft);
    text-align: center;
 }
+
+.popup_editar {
+   box-sizing: border-box;
+   width: min(90vw, 420px);
+   padding: 30px;
+   margin: auto;
+   background-color: var(--glass);
+   border: solid var(--purple) 1.5px;
+   border-radius: 10px;
+   box-shadow: var(--border-glow);
+   backdrop-filter: blur(10px);
+   color: white;
+}
+
+.popup_editar::backdrop {
+   background-color: rgba(0, 0, 0, 0.6);
+   backdrop-filter: blur(4px);
+}
+
+.form_perfil {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.form_perfil label {
+   font-size: 13px;
+   color: var(--purple-soft);
+}
+
+.form_perfil input,
+.form_perfil textarea {
+   box-sizing: border-box;
+   width: 100%;
+   padding: 10px;
+   margin-bottom: 8px;
+   background-color: rgba(255, 255, 255, 0.08);
+   border: solid var(--purple) 1.5px;
+   border-radius: 10px;
+   color: white;
+   font-family: inherit;
+   font-size: 14px;
+   resize: none;
+}
+
+.form_perfil input:focus,
+.form_perfil textarea:focus {
+   outline: none;
+   box-shadow: var(--border-glow);
+}
+
+.botoes_form {
+   display: flex;
+   justify-content: flex-end;
+   gap: 10px;
+   margin-top: 10px;
+}
+
+.botoes_form button {
+   padding: 8px 18px;
+   background-color: var(--glass);
+   border: solid var(--purple) 1.5px;
+   border-radius: 10px;
+   color: white;
+   font-family: inherit;
+   font-size: 13px;
+   cursor: pointer;
+   transition: 0.3s;
+}
+
+.botoes_form button:hover {
+   scale: 1.05;
+   box-shadow: var(--border-glow);
+}

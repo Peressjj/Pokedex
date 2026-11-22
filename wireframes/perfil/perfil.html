@@ -15,6 +15,29 @@
 
    <dialog class="popup"></dialog>
 
+   <dialog class="popup_editar" id="popup_editar">
+      <h2 class="title_popup">Editar perfil</h2>
+
+      <form id="form_perfil" class="form_perfil">
+         <label for="input_nome">Nome</label>
+         <input type="text" id="input_nome" maxlength="30" required>
+
+         <label for="input_usuario">Usuário</label>
+         <input type="text" id="input_usuario" maxlength="20" required>
+
+         <label for="input_bio">Bio</label>
+         <textarea id="input_bio" maxlength="120" rows="3"></textarea>
+
+         <label for="input_local">Localização</label>
+         <input type="text" id="input_local" maxlength="30">
+
+         <div class="botoes_form">
+            <button type="button" id="cancelar_edicao">Cancelar</button>
+            <button type="submit">Salvar</button>
+         </div>
+      </form>
+   </dialog>
+
    <main id="main">
 
       <div class="perfil_card">
@@ -29,11 +52,12 @@
             </div>
 
             <div class="perfil_detalhes">
-               <h2 class="nome_perfil">João Vitor</h2>
-               <span class="usuario_perfil">@jvperes</span>
-               <p class="bio_perfil">Explorando o mundo Pokémon, um dia de cada vez.</p>
+               <h2 class="nome_perfil" id="nome_perfil">João Vitor</h2>
+               <span class="usuario_perfil" id="usuario_perfil">@jvperes</span>
+               <p class="bio_perfil" id="bio_perfil">Explorando o mundo Pokémon, um dia de cada vez.</p>
                <div class="meta_perfil">
-                  <span class="meta_item"><ion-icon name="location-outline"></ion-icon> Brasil</span>
+                  <span class="meta_item"><ion-icon name="location-outline"></ion-icon> <span
+                        id="meta_local">Brasil</span></span>
                   <span class="meta_item"><ion-icon name="calendar-outline"></ion-icon> Membro desde ago. 2025</span>
                </div>
             </div>
@@ -43,7 +67,7 @@
             <blockquote class="citacao">
                "Pokémon não são apenas criaturas, mas histórias que nos acompanham."
             </blockquote>
-            <button class="botao_editar">
+            <button class="botao_editar" id="botao_editar">
                <ion-icon name="create-outline"></ion-icon> Editar perfil
             </button>
          </div>
@@ -85,12 +109,13 @@
       <div class="favoritos">
          <div class="favoritos_header">
             <h2 class="title_favoritos">Meus Pokémon favoritos:</h2>
-            <a href="../favoritos/favoritos.html" class="ver_todos">Ver todos <ion-icon name="arrow-forward-outline"></ion-icon></a>
+            <a href="../favoritos/favoritos.html" class="ver_todos">Ver todos <ion-icon
+                  name="arrow-forward-outline"></ion-icon></a>
          </div>
 
          <div class="grid_pokemons">
 
-            
+
 
          </div>
       </div>

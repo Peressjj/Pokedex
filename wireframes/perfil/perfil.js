@@ -1,15 +1,5 @@
 console.log("JS conectado!\n")
 
-function atualizarPerfil() {
-   const favoritos = JSON.parse(localStorage.getItem("favoritos")) || []
-   const vistos = JSON.parse(localStorage.getItem("vistos")) || []
-
-   document.getElementById("stat_favoritos").textContent = favoritos.length
-   document.getElementById("stat_vistos").textContent = vistos.length
-
-   exibirFavoritosPerfil(favoritos)
-}
-
 function exibirFavoritosPerfil(favoritos) {
    const grid = document.querySelector(".grid_pokemons")
    grid.innerHTML = ""
@@ -67,3 +57,56 @@ function atualizarPerfil() {
 
    exibirFavoritosPerfil(favoritos)
 }
+
+const popupEditar = document.getElementById("popup_editar")
+const formPerfil = document.getElementById("form_perfil")
+
+const perfilPadrao = {
+   nome: "João Vitor",
+   usuario: "@jvperes",
+   bio: "Explorando o mundo Pokémon, um dia de cada vez.",
+   local: "Brasil",
+}
+
+function pegarPerfil() {
+   const salvo = JSON.parse(localStorage.getItem("perfil")) || {}
+   return { ...perfilPadrao, ...salvo }
+}
+
+function mostrarPerfil() {
+   const perfil = pegarPerfil()
+   document.getElementById("nome_perfil").textContent = perfil.nome
+   document.getElementById("usuario_perfil").textContent = perfil.usuario
+   document.getElementById("bio_perfil").textContent = perfil.bio
+   document.getElementById("meta_local").textContent = perfil.local
+}
+
+document.getElementById("botao_editar").onclick = () => {
+   const perfil = pegarPerfil()
+   document.getElementById("input_nome").value = perfil.nome
+   document.getElementById("input_usuario").value = perfil.usuario
+   document.getElementById("input_bio").value = perfil.bio
+   document.getElementById("input_local").value = perfil.local
+   popupEditar.showModal()
+}
+
+document.getElementById("cancelar_edicao").onclick = () => popupEditar.close()
+
+formPerfil.addEventListener("submit", (evento) => {
+
+   let usuario = document.getElementById("input_usuario").value.trim()
+   if (!usuario.startsWith("@")) usuario = "@" + usuario
+
+   const perfil = {
+      nome: document.getElementById("input_nome").value.trim(),
+      usuario: usuario,
+      bio: document.getElementById("input_bio").value.trim(),
+      local: document.getElementById("input_local").value.trim(),
+   }
+
+   localStorage.setItem("perfil", JSON.stringify(perfil))
+   mostrarPerfil()
+   popupEditar.close()
+})
+
+mostrarPerfil()
