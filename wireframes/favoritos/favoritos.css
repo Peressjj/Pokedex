@@ -24,3 +24,11 @@
    width: 100vh;
    border: none;
 }
+
+.centro {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 100%;
+   border: none;
+}

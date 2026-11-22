@@ -1,23 +1,37 @@
-console.log("favoritos.js conectado!");
+console.log("favoritos.js conectado!")
+
+let termoBusca = ""
 
 function displayFavorito() {
    const favoritos = lerFavoritos()
    const cards = document.getElementById("section")
+   const semResultado = document.getElementById("sem_resultado")
 
    cards.innerHTML = ""
+   semResultado.hidden = true
 
    if (favoritos.length === 0) {
       cards.innerHTML = `
-      
-      <div class="centro">
-         <p class="sem_favoritos">Você ainda não favoritou nenhum Pokémon.</p>
-      </div>   
-         `
-      
-         return
+         <div class="centro">
+            <p class="sem_favoritos">Você ainda não favoritou nenhum Pokémon.</p>
+         </div>
+      `
+      return
    }
 
-   favoritos.forEach((favorito) => {
+   const filtrados = favoritos.filter((fav) => {
+      return (
+         fav.name.toLowerCase().includes(termoBusca) ||
+         String(fav.id) === termoBusca
+      )
+   })
+
+   if (filtrados.length === 0) {
+      semResultado.hidden = false
+      return
+   }
+
+   filtrados.forEach((favorito) => {
       const cardElement = document.createElement("article")
       cardElement.classList.add("card")
       cardElement.innerHTML = `
@@ -60,6 +74,13 @@ function removeFavorito(id) {
    cancelarComparacao()
    displayFavorito()
 }
+
+document.addEventListener("input", (evento) => {
+   if (evento.target.matches("#searchbar input")) {
+      termoBusca = evento.target.value.trim().toLowerCase()
+      displayFavorito()
+   }
+})
 
 detalhes?.addEventListener("close", displayFavorito)
 
