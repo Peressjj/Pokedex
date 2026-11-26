@@ -1,6 +1,6 @@
-console.log(`script.js conectado!\n`)
+console.log(`script.js conectado!\n`) /*main */
 
-const footer = document.getElementById("footer")
+const footer = document.getElementById("footer") /* components*/
 footer.classList.add("footer")
 footer.innerHTML = `
    <button class="github_button" onclick="window.open('https://github.com/Peressjj/pokedex', '_blank', 'noopener,noreferrer')">
@@ -8,9 +8,9 @@ footer.innerHTML = `
    </button>
 `
 
-const raiz = document.currentScript.src.replace(/script\.js$/, "")
+const raiz = document.currentScript.src.replace(/script\.js$/, "") /* main*/
 
-const header = document.getElementById("header")
+const header = document.getElementById("header") /*componets */
 if (header) {
    header.classList.add("header")
    header.innerHTML = `
@@ -44,9 +44,9 @@ if (header) {
    `
 }
 
-const popup = document.querySelector(".popup")
+const popup = document.querySelector(".popup") /*components*/
 
-if (popup) {
+if (popup) { /* components*/
    popup.innerHTML = `
       <h2 class="title_popup">Configurações:</h2>
       <div class="config_grid">
@@ -58,7 +58,7 @@ if (popup) {
       <button class="fechar_popup">Fechar</button>
    `
 
-   document
+   document /* events*/
       .querySelector(".more_options_button")
       ?.addEventListener("click", () => popup.showModal())
 
@@ -69,7 +69,7 @@ if (popup) {
    popup.querySelector(".light_button").addEventListener("click", alterar_tema)
 }
 
-function aplicar_tema(amarelo) {
+function aplicar_tema(amarelo) { /*function*/
    document.body.classList.toggle("tema_amarelo", amarelo)
 
    document
@@ -77,26 +77,28 @@ function aplicar_tema(amarelo) {
       ?.setAttribute("name", amarelo ? "moon-outline" : "sunny-outline")
 }
 
-function alterar_tema() {
+function alterar_tema() { /*function*/
    const amarelo = !document.body.classList.contains("tema_amarelo")
 
    localStorage.setItem("tema", amarelo ? "amarelo" : "roxo")
    aplicar_tema(amarelo)
 }
 
-aplicar_tema(localStorage.getItem("tema") === "amarelo")
+aplicar_tema(localStorage.getItem("tema") === "amarelo") /*main*/
 
-const detalhes = document.getElementById("detalhes")
+const detalhes = document.getElementById("detalhes") /*components*/
 
-async function buscarJSON(url) {
+async function buscarJSON(url) { /*api*/
    const resposta = await fetch(url)
    if (!resposta.ok) throw new Error(`Erro ${resposta.status} em ${url}`)
    return resposta.json()
 }
 
-const idDaUrl = (url) => Number(url.split("/").filter(Boolean).pop())
-const formatar = (texto) => texto.replace(/-/g, " ")
+const idDaUrl = (url) => Number(url.split("/").filter(Boolean).pop()) /*main/function*/
+const formatar = (texto) => texto.replace(/-/g, " ")  /*function*/
 
+
+/* api / function */
 const cacheDetalhes = {}
 
 function extrairEvolucao(chain) {
@@ -175,6 +177,7 @@ async function buscarDetalhes(id) {
    return dados
 }
 
+/* function / components*/
 function montarDetalhes(d) {
    const tiposHTML = d.tipos
       .map(
@@ -311,6 +314,7 @@ const nomesStatus = [
    "Velocidade",
 ]
 
+/* function / main */
 async function abrirDetalhes(pokemon) {
    registrarVisto(pokemon.id)
 
@@ -368,6 +372,8 @@ async function abrirDetalhes(pokemon) {
    })
 }
 
+
+/* events*/
 detalhes?.addEventListener("click", (evento) => {
    const caixa = detalhes.getBoundingClientRect()
    const dentro =
@@ -379,6 +385,7 @@ detalhes?.addEventListener("click", (evento) => {
    if (!dentro) detalhes.close()
 })
 
+/*components*/
 const searchbar = document.getElementById("searchbar")
 
 if (searchbar) {
@@ -396,6 +403,7 @@ if (searchbar) {
    inputPesquisa.addEventListener("input", atualizarLista)
 }
 
+/*function*/
 function registrarVisto(id) {
    const vistos = JSON.parse(localStorage.getItem("vistos")) || []
 
@@ -405,6 +413,7 @@ function registrarVisto(id) {
    }
 }
 
+/*function*/
 function lerFavoritos() {
    return JSON.parse(localStorage.getItem("favoritos")) || []
 }
@@ -432,6 +441,7 @@ function atualizarCoracao(botao, favoritado) {
       .setAttribute("name", favoritado ? "heart" : "heart-outline")
 }
 
+/*function / components*/
 let primeiro = null
 const aviso = document.createElement("div")
 aviso.className = "aviso_comparar"
@@ -445,16 +455,19 @@ aviso
    .querySelector(".aviso_cancelar")
    .addEventListener("click", cancelarComparacao)
 
+/*components*/
 const comparar = document.createElement("dialog")
 comparar.id = "comparar"
 comparar.className = "duel"
 document.body.append(comparar)
 
+/*events*/
 comparar.addEventListener("click", (evento) => {
    if (evento.target.closest(".voltar")) comparar.close()
 })
 comparar.addEventListener("close", cancelarComparacao)
 
+/*function*/
 function idDoCard(card) {
    return Number(card.querySelector(".card_id").textContent.replace(/\D/g, ""))
 }
@@ -495,6 +508,7 @@ function aoClicarEspada(card) {
    abrirComparacao(primeiro, card)
 }
 
+/*events*/
 document.getElementById("section")?.addEventListener(
    "click",
    (evento) => {
@@ -507,6 +521,7 @@ document.getElementById("section")?.addEventListener(
    true,
 )
 
+/*api*/
 async function abrirComparacao(cardA, cardB) {
    marcarCard(cardB, 2)
    aviso.hidden = true
@@ -530,6 +545,7 @@ async function abrirComparacao(cardA, cardB) {
    }
 }
 
+/*components*/
 function montarMiniCard(d) {
    const tipos = d.tipos
       .map(
@@ -548,6 +564,7 @@ function montarMiniCard(d) {
       </div>`
 }
 
+/*function*/
 function montarColunaAtributos(d, outro) {
    const classe = (x, y) => (x > y ? "maior" : x < y ? "menor" : "")
 
@@ -572,6 +589,7 @@ function montarColunaAtributos(d, outro) {
       </div>`
 }
 
+/*components / function*/
 function montarComparacao(a, b) {
    return `
       <div class="cima">
@@ -589,6 +607,7 @@ function montarComparacao(a, b) {
       </div>`
 }
 
+/*function*/
 function montarColunaAtributos(d, outro) {
    const classe = (x, y) => (x > y ? "maior" : x < y ? "menor" : "")
    const destaque = (x, y) => (x > y ? "destaque" : "")
@@ -638,11 +657,13 @@ function montarColunaAtributos(d, outro) {
       <div class="atribute_infos">${infos}</div>`
 }
 
+/*function*/
 function registrarComparacao() {
    const total = Number(localStorage.getItem("comparacoes")) || 0
    localStorage.setItem("comparacoes", total + 1)
 }
 
+/* components*/
 const box_filter = document.querySelector(".box_filter")
    box_filter.innerHTML = `
       <button class="fechar_filter">Fechar</button>
@@ -792,6 +813,7 @@ const box_filter = document.querySelector(".box_filter")
       </div>
    `
 
+   /*elements*/
 const botaoFiltro = document.getElementById("filter")
 const caixaFiltro = document.querySelector(".box_filter")
 
@@ -833,12 +855,15 @@ const tiposIngles = [
    "fairy",
    ]
 
+   /*events*/
 caixaFiltro.querySelectorAll(".toogle_filter").forEach((botao, i) => {
    botao.dataset.tipo = tiposIngles[i]
 })
-
+ 
+   /*events*/
 const filtrosAtivos = new Set()
 
+/*events*/
 caixaFiltro.querySelector(".limpar_filter").addEventListener("click", () => {
    filtrosAtivos.clear()
 
@@ -851,6 +876,7 @@ caixaFiltro.querySelector(".limpar_filter").addEventListener("click", () => {
 
 const cacheTipos = {}
 
+/*api*/
 async function idsDoTipo(tipo) {
    if (!cacheTipos[tipo]) {
       const dados = await buscarJSON(`https://pokeapi.co/api/v2/type/${tipo}`)
@@ -861,6 +887,7 @@ async function idsDoTipo(tipo) {
    return cacheTipos[tipo]
 }
 
+/*function*/
 const normalizar = (texto) =>
    texto
       .normalize("NFD")
@@ -870,6 +897,7 @@ const normalizar = (texto) =>
 
 let ultimaBusca = 0
 
+/*api*/
 async function atualizarLista() {
    const minhaBusca = ++ultimaBusca
    const mensagem = document.getElementById("sem_resultado")
@@ -898,6 +926,7 @@ async function atualizarLista() {
    }
 }
 
+/*events*/
 caixaFiltro.addEventListener("click", (evento) => {
    const botao = evento.target.closest(".toogle_filter")
    if (!botao) return
