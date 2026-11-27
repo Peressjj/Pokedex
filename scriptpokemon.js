@@ -1,5 +1,12 @@
 console.log("scriptpokemons.js carregado!")
 
+import { abrirDetalhes, definirFonteDaLista } from "./JS/events.js"
+import {
+   ehFavorito,
+   alternarFavorito,
+   atualizarCoracao,
+} from "./JS/function.js"
+
 const section = document.getElementById("section")
 
 let pokedex = []
@@ -89,5 +96,7 @@ async function carregarPokedex() {
 }
 
 botaoVerMais.addEventListener("click", mostrarMais)
+
+definirFonteDaLista({ obterPokemons: () => pokedex, exibir: exibirLista })
 
 carregarPokedex()

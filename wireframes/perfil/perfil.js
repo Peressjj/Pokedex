@@ -1,4 +1,4 @@
-console.log("JS conectado!\n")
+console.log("perfil.js conectado!\n")
 
 function exibirFavoritosPerfil(favoritos) {
    const grid = document.querySelector(".grid_pokemons")

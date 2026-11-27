@@ -1,5 +1,9 @@
 console.log("favoritos.js conectado!")
 
+import { lerFavoritos } from "../../JS/function.js"
+import { abrirDetalhes, cancelarComparacao } from "../../JS/events.js"
+import { detalhes } from "../../JS/components.js"
+
 let termoBusca = ""
 
 function displayFavorito() {
