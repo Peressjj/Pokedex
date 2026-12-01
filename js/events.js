@@ -21,7 +21,7 @@ import {
    registrarComparacao,
 } from "./function.js"
 
-let primeiro = null // primeira carta escolhida para comparar
+let primeiro = null 
 let ultimaBusca = 0
 const filtrosAtivos = new Set()
 
