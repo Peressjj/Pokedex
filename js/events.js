@@ -1,6 +1,4 @@
-// events.js
-// Tudo que REAGE a ações do usuário (cliques, digitação) e guarda o estado
-// dessas ações. Importa api.js, components.js e function.js.
+console.log("events.js conectado!");
 
 import { buscarDetalhes, idsDoTipo } from "./api.js"
 import {
@@ -23,24 +21,15 @@ import {
    registrarComparacao,
 } from "./function.js"
 
-/* ---------- Estado ---------- */
-// Importante: uma variável importada NÃO pode ser reatribuída por quem importa.
-// Por isso estas variáveis (que mudam) moram aqui, junto das funções que mudam elas.
-
 let primeiro = null // primeira carta escolhida para comparar
 let ultimaBusca = 0
 const filtrosAtivos = new Set()
 
-// Quem desenha a lista de pokémons (a home, os favoritos...) se registra aqui.
-// Assim o events.js não precisa importar o scriptpokemons.js (evita import circular).
 let fonteDaLista = null
 
 export function definirFonteDaLista(fonte) {
-   // fonte = { obterPokemons: () => array, exibir: (lista) => void }
    fonteDaLista = fonte
 }
-
-/* ---------- Pesquisa + filtros ---------- */
 
 export async function atualizarLista() {
    if (!fonteDaLista) return
@@ -73,8 +62,6 @@ export async function atualizarLista() {
       console.error("Falha ao atualizar a lista:", erro)
    }
 }
-
-/* ---------- Pop-up de detalhes ---------- */
 
 export async function abrirDetalhes(pokemon) {
    registrarVisto(pokemon.id)
@@ -133,8 +120,6 @@ export async function abrirDetalhes(pokemon) {
    })
 }
 
-/* ---------- Comparação ---------- */
-
 export function cancelarComparacao() {
    document.querySelectorAll(".card.selecionado").forEach(desmarcarCard)
    primeiro = null
@@ -180,10 +165,6 @@ export async function abrirComparacao(cardA, cardB) {
    }
 }
 
-/* ---------- Ligação dos listeners ---------- */
-
-// Fecha um <dialog> quando o clique foi fora da caixa (no fundo escurecido).
-// Esse código aparecia igual duas vezes (detalhes e filtros).
 function fecharAoClicarFora(dialog) {
    dialog.addEventListener("click", (evento) => {
       const caixa = dialog.getBoundingClientRect()
@@ -226,8 +207,6 @@ function ligarComparacao() {
    })
    comparar.addEventListener("close", cancelarComparacao)
 
-   // Fase de captura (o "true" no final): pega o clique da espada antes do
-   // clique da carta, que abriria o pop-up de detalhes.
    document.getElementById("section")?.addEventListener(
       "click",
       (evento) => {
@@ -295,7 +274,6 @@ function ligarPesquisa() {
    inputPesquisa.addEventListener("input", atualizarLista)
 }
 
-// O main.js chama só esta função depois de montar o HTML dos componentes.
 export function iniciarEventos() {
    ligarPopupConfiguracoes()
    ligarDetalhes()

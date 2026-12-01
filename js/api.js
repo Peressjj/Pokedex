@@ -1,6 +1,4 @@
-// api.js
-// Tudo que fala com a PokeAPI (fetch + caches).
-// Depende só de function.js.
+console.log("api.js conectado!");
 
 import {
    idDaUrl,
@@ -15,7 +13,6 @@ export async function buscarJSON(url) {
    return resposta.json()
 }
 
-// O cache fica "privado" (sem export): só as funções deste arquivo mexem nele.
 const cacheDetalhes = {}
 
 export async function buscarDetalhes(id) {

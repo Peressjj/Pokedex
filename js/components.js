@@ -1,15 +1,9 @@
-// components.js
-// Tudo que MONTA HTML (innerHTML / elementos). Aqui não tem lógica de clique:
-// os listeners ficam em events.js.
-// Depende só de function.js.
+console.log("components.js conectado!");
 
 import { formatar, nomesStatus, tipos } from "./function.js"
 
-/* ---------- Elementos que outros arquivos precisam ---------- */
-
 export const detalhes = document.getElementById("detalhes")
 
-// Aviso fixo "Selecione outro Pokémon para comparar"
 export const aviso = document.createElement("div")
 aviso.className = "aviso_comparar"
 aviso.hidden = true
@@ -18,14 +12,11 @@ aviso.innerHTML = `
    <button class="aviso_cancelar">Cancelar</button>
 `
 
-// Pop-up de comparação
 export const comparar = document.createElement("dialog")
 comparar.id = "comparar"
 comparar.className = "duel"
 
 document.body.append(aviso, comparar)
-
-/* ---------- Componentes fixos da página (header, footer, etc.) ---------- */
 
 export function renderizarFooter() {
    const footer = document.getElementById("footer")
@@ -39,7 +30,6 @@ export function renderizarFooter() {
    `
 }
 
-// "raiz" chega por parâmetro: quem sabe onde o projeto está é o main.js
 export function renderizarHeader(raiz) {
    const header = document.getElementById("header")
    if (!header) return
@@ -127,8 +117,6 @@ export function renderizarFiltros() {
       ${opcoes}
    `
 }
-
-/* ---------- Pop-up de detalhes ---------- */
 
 export function montarDetalhes(d) {
    const tiposHTML = d.tipos
@@ -257,8 +245,6 @@ export function montarDetalhes(d) {
    `
 }
 
-/* ---------- Pop-up de comparação ---------- */
-
 export function montarMiniCard(d) {
    const tiposHTML = d.tipos
       .map(
@@ -277,8 +263,6 @@ export function montarMiniCard(d) {
       </div>`
 }
 
-// No script.js original esta função aparecia DUAS vezes; o JavaScript usava
-// só a última (a completa, com as infos de altura/peso). Esta é ela.
 export function montarColunaAtributos(d, outro) {
    const classe = (x, y) => (x > y ? "maior" : x < y ? "menor" : "")
    const destaque = (x, y) => (x > y ? "destaque" : "")

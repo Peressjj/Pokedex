@@ -1,8 +1,4 @@
-// function.js
-// Funções auxiliares. Este arquivo NÃO importa nada dos outros:
-// ele é a base, e todos os demais podem depender dele sem criar ciclos.
-
-/* ---------- Textos e dados simples ---------- */
+console.log("function.js conectado!");
 
 export const idDaUrl = (url) => Number(url.split("/").filter(Boolean).pop())
 
@@ -24,8 +20,6 @@ export const nomesStatus = [
    "Velocidade",
 ]
 
-// Nome mostrado no popup + nome usado na PokeAPI (antes eram 18 blocos de HTML
-// repetidos e o array tiposIngles separado; agora é uma lista só).
 export const tipos = [
    { nome: "Normal", chave: "normal" },
    { nome: "Fogo", chave: "fire" },
@@ -46,8 +40,6 @@ export const tipos = [
    { nome: "Aço", chave: "steel" },
    { nome: "Fada", chave: "fairy" },
 ]
-
-/* ---------- Transformação dos dados da API ---------- */
 
 export function extrairEvolucao(chain) {
    const etapas = []
@@ -74,8 +66,6 @@ export function formatarGenero(taxa) {
    return `♂ ${macho.toLocaleString("pt-BR")}% · ♀ ${femea.toLocaleString("pt-BR")}%`
 }
 
-/* ---------- Tema ---------- */
-
 export function aplicar_tema(amarelo) {
    document.body.classList.toggle("tema_amarelo", amarelo)
 
@@ -90,8 +80,6 @@ export function alterar_tema() {
    localStorage.setItem("tema", amarelo ? "amarelo" : "roxo")
    aplicar_tema(amarelo)
 }
-
-/* ---------- localStorage: vistos, favoritos, comparações ---------- */
 
 export function registrarVisto(id) {
    const vistos = JSON.parse(localStorage.getItem("vistos")) || []
@@ -133,8 +121,6 @@ export function registrarComparacao() {
    const total = Number(localStorage.getItem("comparacoes")) || 0
    localStorage.setItem("comparacoes", total + 1)
 }
-
-/* ---------- Cartas selecionadas para comparar ---------- */
 
 export function idDoCard(card) {
    return Number(card.querySelector(".card_id").textContent.replace(/\D/g, ""))
