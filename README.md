@@ -2,6 +2,8 @@
   <img src="assets/banner.jpg" alt="Pokédex Web" width="100%">
 </p>
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/peressjj/pokedex?utm_source=readme&utm_medium=badge)
+
 <h1 align="center">Pokédex Web</h1>
 <p align="center">
   <em>HTML • CSS • JavaScript</em>
